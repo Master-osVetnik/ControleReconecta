@@ -1,0 +1,41 @@
+plugins {
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+}
+
+version = '1.3.0+mc1.20.1'
+group = 'controlereconecta'
+base { archivesName = 'ControleReconecta' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenCentral()
+    flatDir { dir 'libs' }
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.28'
+    // Cópias dos jars instalados, usadas só para compilar.
+    compileOnly fg.deobf('local:controllable:0.21.9')
+    compileOnly fg.deobf('local:framework:0.8.0')
+    // Vem dentro do jar do Controllable (ver README).
+    compileOnly 'local:controllable-sdl:2.30.12-1.1.0'
+
+    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    testLogging { events 'passed', 'failed', 'skipped' }
+}
+
+jar {
+    from('LICENSE.md') { into 'META-INF' }
+    finalizedBy 'reobfJar'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

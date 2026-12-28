@@ -1,0 +1,18 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="PolyForm Noncommercial 1.0.0"
+
+[[mods]]
+modId="controlereconecta"
+version="1.3.0"
+displayName="Controle Extras"
+authors="Master-osVetnik"
+description='''Extras para o Controllable: reconhece de novo um controle que caiu e voltou, sem reiniciar o jogo, e põe no controle um botão para duplicar itens no modo criativo deixa escolher na roda de focos do Thaumcraft e rolar os menus dos mods com o analógico direito, e faz o dragão do Ice and Fire e o Happy Ghast subirem com o botão de pular.'''
+displayTest="IGNORE_ALL_VERSION"
+
+[[dependencies.controlereconecta]]
+modId="controllable"
+mandatory=true
+versionRange="[0.21,0.22)"
+ordering="AFTER"
+side="CLIENT"
